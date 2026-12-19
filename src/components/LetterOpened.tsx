@@ -5,6 +5,9 @@ import { fetchLetters, type Letter } from "../api/letters";
 const LetterOpened = () => {
   const [letters, setLetters] = useState<Letter[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(
+    "loading"
+  );
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,8 +30,10 @@ const LetterOpened = () => {
 
         setLetters(availableLetters);
         setCurrentIndex(availableLetters.length - 1);
+        setStatus("ready");
       } catch (err) {
         console.error("Error fetching letters:", err);
+        setStatus("error");
       }
     };
 
@@ -151,7 +156,10 @@ const LetterOpened = () => {
             </>
           ) : (
             <p className="text-2xl sm:text-lg text-gray-600 italic">
-              Aún no hay cartas desbloqueadas... ❤️
+              {status === "loading" && "Cargando tus cartas... ❤️"}
+              {status === "error" &&
+                "No pude cargar las cartas. Intenta recargar la página. ❤️"}
+              {status === "ready" && "Aún no hay cartas desbloqueadas... ❤️"}
             </p>
           )}
         </div>

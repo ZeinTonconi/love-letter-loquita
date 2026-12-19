@@ -28,7 +28,6 @@ const ImageBackground: React.FC<Props> = ({
       const w = window.innerWidth;
       if (w < 1000) setScaleFactor(0.3); 
       else setScaleFactor(1);              
-      console.log({w})
     };
     updateScale();
     window.addEventListener("resize", updateScale);
